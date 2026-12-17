@@ -1,111 +1,116 @@
 "use client";
 
-import Image from "next/image";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-
-import { MotionButton } from "@/components/ui/motion-button";
+import { motion } from "motion/react";
 import { money } from "../money.js";
 
-export default function ProductCard({ product, visible, onAdd }) {
-  const reduceMotion = useReducedMotion();
-  const pointerX = useMotionValue(0.5);
-  const pointerY = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(pointerY, [0, 1], [2.2, -2.2]), {
-    stiffness: 180,
-    damping: 20
-  });
-  const rotateY = useSpring(useTransform(pointerX, [0, 1], [-2.2, 2.2]), {
-    stiffness: 180,
-    damping: 20
-  });
-
-  function handlePointerMove(event) {
-    if (reduceMotion) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    pointerX.set(x);
-    pointerY.set(y);
-    event.currentTarget.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-    event.currentTarget.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-  }
-
-  function handlePointerLeave(event) {
-    pointerX.set(0.5);
-    pointerY.set(0.5);
-    event.currentTarget.style.removeProperty("--mx");
-    event.currentTarget.style.removeProperty("--my");
-  }
-
+export default function ProductCard({
+  product,
+  onOpen,
+  onAdd,
+  markLoaded
+}) {
   return (
-    <motion.article
-      className="product"
-      data-cat={product.category}
-      data-name={product.name.toLowerCase()}
-      hidden={!visible}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={
-        reduceMotion
-          ? undefined
-          : { rotateX, rotateY, transformPerspective: 900 }
-      }
-    >
-      <div className="product-art">
-        <Image
-          src={product.image}
-          alt={product.alt}
-          width={900}
-          height={1125}
-          loading="lazy"
-          decoding="async"
-        />
+    <article className="product-card" data-product={product.id}>
+      <div className="product-media">
+        <button
+          type="button"
+          className="product-open"
+          onClick={onOpen}
+          aria-label={`View ${product.name}`}
+        >
+          <motion.div
+            layoutId={`product-image-${product.id}`}
+            className="product-img-wrap"
+            transition={{ type: "spring", stiffness: 260, damping: 30 }}
+          >
+            <img
+              src={product.image.src}
+              alt={product.alt}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              style={{ objectPosition: product.objectPosition || "50% 50%" }}
+              ref={(img) => {
+                if (img?.complete && img.naturalWidth) markLoaded();
+              }}
+              onLoad={markLoaded}
+              onError={markLoaded}
+            />
+          </motion.div>
+        </button>
+
         {product.badge ? (
-          <span className={`badge${product.badge === "New" ? " new" : ""}`}>
+          <span className={`stamp stamp-${product.badge.toLowerCase()}`}>
             {product.badge}
           </span>
         ) : null}
-        <span className="product-spotlight" aria-hidden="true" />
+
+        <button
+          type="button"
+          className="product-add"
+          onClick={(event) => {
+            event.stopPropagation();
+            onAdd(product);
+          }}
+          aria-label={`Add ${product.name} to basket`}
+        >
+          Add to basket
+        </button>
       </div>
 
       <div className="product-info">
-        <h3>
-          {product.title}
+        <div className="product-title-row">
+          <h3 className="product-name">
+            <button
+              type="button"
+              className="product-title-btn"
+              onClick={onOpen}
+            >
+              <motion.span
+                layoutId={`product-title-${product.id}`}
+                transition={{ type: "spring", stiffness: 260, damping: 30 }}
+              >
+                {product.name}
+              </motion.span>
+            </button>
+          </h3>
           {product.note ? (
-            <>
-              {" "}
-              <span className="muted small">{product.note}</span>
-            </>
+            <span className="product-note">{product.note}</span>
           ) : null}
-        </h3>
-        <p className="price">
+        </div>
+
+        <p className="product-price">
           {money(product.price)}
-          {product.wasPrice ? (
-            <>
-              {" "}
-              <s>{money(product.wasPrice)}</s>
-            </>
-          ) : null}
+          {product.wasPrice ? <s>{money(product.wasPrice)}</s> : null}
         </p>
-        <p className="rating">
-          <span aria-hidden="true">{product.stars}</span>
-          <span className="sr">{product.ratingLabel}</span>
-        </p>
-        <MotionButton
-          type="button"
-          className="add h-auto rounded-none px-0 py-0 focus-visible:ring-0"
-          data-id={product.id}
-          data-name={product.name}
-          data-price={product.price}
-          data-img={product.image.src}
-          onClick={() => onAdd(product)}
-          whileHover={{ y: -1 }}
-          whileTap={{ scale: 0.98 }}
-          transition={{ type: "spring", stiffness: 420, damping: 26 }}
+
+        <motion.p
+          layoutId={`product-desc-${product.id}`}
+          className="product-desc"
+          transition={{ type: "spring", stiffness: 260, damping: 30 }}
         >
-          Add to bag
-        </MotionButton>
+          {product.description}
+        </motion.p>
+
+        <dl className="product-meta">
+          <div>
+            <dt>Maker</dt>
+            <dd className={!product.maker ? "is-missing" : ""}>
+              {product.maker ?? "Not recorded"}
+            </dd>
+          </div>
+          <div>
+            <dt>Material</dt>
+            <dd>{product.material}</dd>
+          </div>
+          <div>
+            <dt>Dimensions</dt>
+            <dd className={!product.dimensions ? "is-missing" : ""}>
+              {product.dimensions ?? "Not recorded"}
+            </dd>
+          </div>
+        </dl>
       </div>
-    </motion.article>
+    </article>
   );
 }

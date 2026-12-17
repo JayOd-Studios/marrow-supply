@@ -19,3 +19,7 @@ WebP files in `app/src/assets/`; `npm run build` emits hashed copies under
 The hero is cropped to 5:4, the products to 4:5 and the workshop image to 4:3.
 Marrow Supply is fictional; the photographs are reference imagery, not the
 actual products sold by the sample shop.
+
+Journal article images and real oiled/lacquered finish photography are not
+included. The journal's ImageTrail hover images reuse the reference photos
+above, and the Compare slider is skipped until real finish photography exists.

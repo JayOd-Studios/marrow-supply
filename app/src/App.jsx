@@ -23,7 +23,7 @@ import SectionHeading from "./components/SectionHeading.jsx";
 import Stockists from "./components/Stockists.jsx";
 import Workshop from "./components/Workshop.jsx";
 import { ScrollTrigger, gsap, useGSAP } from "./gsap.js";
-import { FREE_SHIPPING, makerDataNote, products } from "./content.js";
+import { FREE_SHIPPING, products } from "./content.js";
 
 const materials = [
   { value: "all", label: "All" },
@@ -354,7 +354,10 @@ export default function App() {
                 </Tabs>
               </div>
 
-              <p className="data-note collection-note">{makerDataNote}</p>
+              <p className="data-note collection-note">
+                Six workshops within twenty miles of Bruton. Every piece carries
+                its maker&apos;s name.
+              </p>
 
               {masonryItems.length ? (
                 <Masonry
@@ -425,6 +428,10 @@ export default function App() {
               <a href="#stockists">Shipping &amp; returns</a>
             </nav>
             <p className="muted small footer-note">
+              Photography: Polina Kovaleva, Cup of Couple, qiana zhang, Anna
+              Urlapova, Arina Krasnikova, Sami Raad, cottonbro studio and Ono
+              Kosuki.
+              <br />
               Sample project — Marrow Supply is fictional. A portfolio template
               by JayOd Studios.
             </p>

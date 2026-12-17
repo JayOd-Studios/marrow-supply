@@ -4,7 +4,7 @@ import "./src/styles.css";
 export const metadata = {
   title: "Marrow Supply — small-batch goods for the table",
   description:
-    "A warm editorial sample storefront for Marrow Supply: six small-batch pieces, shared-element product detail, working basket, workshop notes and honest data flags. Fictional shop, built as a portfolio template by JayOd Studios."
+    "A warm editorial sample storefront for Marrow Supply: six small-batch pieces, product detail, a working basket, workshop notes and stockists across the UK and Europe. Fictional shop, built as a portfolio template by JayOd Studios."
 };
 
 export const viewport = {

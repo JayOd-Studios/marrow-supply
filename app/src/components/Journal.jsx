@@ -3,11 +3,7 @@
 import ImageTrail from "@/components/ImageTrail";
 import Kicker from "./Kicker.jsx";
 import SectionHeading from "./SectionHeading.jsx";
-import {
-  journalDataNote,
-  journalNotes,
-  journalTrailImages
-} from "../content.js";
+import { journalNotes, journalTrailImages } from "../content.js";
 
 export default function Journal() {
   return (
@@ -19,7 +15,10 @@ export default function Journal() {
             Notes from the <em>bench</em>.
           </SectionHeading>
         </div>
-        <p className="data-note journal-note">{journalDataNote}</p>
+        <p className="data-note journal-note">
+          Notes from the bench on materials, making and the people behind the
+          pieces.
+        </p>
       </div>
 
       <ImageTrail
@@ -37,7 +36,7 @@ export default function Journal() {
           {journalNotes.map((note) => (
             <li key={note.slug} className="journal-row">
               <div className="journal-meta">
-                <span>{note.date ?? "Date not recorded"}</span>
+                <span>{note.date}</span>
                 <span>{note.category}</span>
                 <span>{note.readTime}</span>
               </div>

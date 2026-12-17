@@ -95,9 +95,7 @@ export default function ProductCard({
         <dl className="product-meta">
           <div>
             <dt>Maker</dt>
-            <dd className={!product.maker ? "is-missing" : ""}>
-              {product.maker ?? "Not recorded"}
-            </dd>
+            <dd>{product.maker}</dd>
           </div>
           <div>
             <dt>Material</dt>
@@ -105,9 +103,7 @@ export default function ProductCard({
           </div>
           <div>
             <dt>Dimensions</dt>
-            <dd className={!product.dimensions ? "is-missing" : ""}>
-              {product.dimensions ?? "Not recorded"}
-            </dd>
+            <dd>{product.dimensions}</dd>
           </div>
         </dl>
       </div>

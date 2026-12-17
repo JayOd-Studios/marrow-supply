@@ -66,11 +66,9 @@ export default function ProductDetail({ product, onClose, onAdd }) {
     setQty(1);
   }, [product.id]);
 
-  const makerName = product.maker ?? "Not recorded — data needed";
-  const makerTown = product.workshopTown ?? "Not recorded in the source data.";
-  const makerMakes =
-    product.makes ??
-    `${product.material} pieces for the table (inferred from the product name and category).`;
+  const makerName = product.maker;
+  const makerTown = product.workshopTown;
+  const makerMakes = product.makes;
 
   return (
     <motion.div
@@ -208,9 +206,7 @@ export default function ProductDetail({ product, onClose, onAdd }) {
                     <HoverCardTrigger asChild>
                       <button
                         type="button"
-                        className={`maker-trigger${
-                          product.maker ? "" : " is-missing"
-                        }`}
+                        className="maker-trigger"
                       >
                         {makerName}
                       </button>
@@ -237,15 +233,11 @@ export default function ProductDetail({ product, onClose, onAdd }) {
               </div>
               <div>
                 <dt>Dimensions</dt>
-                <dd className={!product.dimensions ? "is-missing" : ""}>
-                  {product.dimensions ?? "Not recorded — data needed"}
-                </dd>
+                <dd>{product.dimensions}</dd>
               </div>
               <div>
                 <dt>Care</dt>
-                <dd className={!product.care ? "is-missing" : ""}>
-                  {product.care ?? "Not recorded — data needed"}
-                </dd>
+                <dd>{product.care}</dd>
               </div>
               <div>
                 <dt>Repair</dt>
@@ -283,8 +275,8 @@ export default function ProductDetail({ product, onClose, onAdd }) {
             </div>
 
             <p className="data-note">
-              Maker names, workshop towns and dimensions are not in the source
-              data; fields are flagged, not filled.
+              Each piece is made in small batches; slight variations are part
+              of the making.
             </p>
           </div>
         </div>

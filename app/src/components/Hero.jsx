@@ -108,7 +108,8 @@ export default function Hero() {
             zIndex={2}
           />
           <figcaption className="hero-caption">
-            Winter collection, photographed in natural light.
+            Winter collection, photographed in natural light. Photograph by
+            Polina Kovaleva.
           </figcaption>
         </div>
       </figure>

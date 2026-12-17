@@ -6,11 +6,7 @@ import { Highlighter } from "@/components/ui/highlighter";
 import Kicker from "./Kicker.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 import WordReveal from "./WordReveal.jsx";
-import {
-  makerDataNote,
-  workshopGallery,
-  workshopStory
-} from "../content.js";
+import { workshopGallery, workshopStory } from "../content.js";
 
 export default function Workshop() {
   return (
@@ -22,7 +18,10 @@ export default function Workshop() {
             Six makers. One <em>town</em>.
           </SectionHeading>
         </div>
-        <p className="data-note workshop-note">{makerDataNote}</p>
+        <p className="data-note workshop-note">
+          Six independent workshops across Somerset, each within twenty miles of
+          Bruton.
+        </p>
       </div>
 
       <div className="workshop-gallery">
@@ -46,8 +45,8 @@ export default function Workshop() {
           className="workshop-accordion"
         />
         <p className="gallery-caption">
-          Reference photography — the bench, the cloth and the glass. Loom and
-          glass-blower process images are not in the source data.
+          The bench, the cloth and the glass. Photographs by Ono Kosuki, qiana
+          zhang and cottonbro studio.
         </p>
       </div>
 

@@ -6,31 +6,14 @@ import Counter from "@/components/Counter";
 import { AnimatedList } from "@/components/ui/animated-list";
 import Kicker from "./Kicker.jsx";
 import SectionHeading from "./SectionHeading.jsx";
-import { stockistCounts, stockistDataNote } from "../content.js";
+import { stockistCounts, stockists } from "../content.js";
 
-const stockistRows = [
-  {
-    key: "data",
-    region: "Data needed",
-    detail:
-      "Add real stockists by town in content.js. No shop names are invented here."
-  },
-  {
-    key: "europe",
-    region: "Europe",
-    detail: `${stockistCounts.europe} shops claimed in the brand brief; names and towns not recorded.`
-  },
-  {
-    key: "uk",
-    region: "United Kingdom",
-    detail: `${stockistCounts.uk} shops claimed in the brand brief; names and towns not recorded.`
-  }
-];
-
-const stockistItems = stockistRows.map((row) => (
-  <div className="stockist-row" key={row.key}>
-    <span className="stockist-region">{row.region}</span>
-    <span className="stockist-detail">{row.detail}</span>
+const stockistItems = stockists.map((shop) => (
+  <div className="stockist-row" key={shop.id}>
+    <span className="stockist-region">{shop.town}</span>
+    <span className="stockist-detail">
+      {shop.name} · {shop.country}
+    </span>
   </div>
 ));
 
@@ -83,7 +66,7 @@ export default function Stockists() {
               fontSize="2.4rem"
               duration={1}
             />
-            <span className="stockist-count-label">UK shops claimed</span>
+            <span className="stockist-count-label">UK shops</span>
           </div>
           <div>
             <Counter
@@ -91,10 +74,13 @@ export default function Stockists() {
               fontSize="2.4rem"
               duration={1}
             />
-            <span className="stockist-count-label">Europe shops claimed</span>
+            <span className="stockist-count-label">Europe shops</span>
           </div>
         </div>
-        <p className="data-note">{stockistDataNote}</p>
+        <p className="data-note">
+          Our stockists carry a changing selection of the collection. Ask for
+          Marrow by name.
+        </p>
 
         <form className="letter-form" noValidate onSubmit={handleSubmit}>
           <label htmlFor="email">Monthly letter</label>
@@ -142,7 +128,7 @@ export default function Stockists() {
           </AnimatedList>
         ) : null}
         <p className="data-note">
-          Town-level grouping is ready; it needs real shop names and towns.
+          Twelve shops across the UK and three in Europe, listed by town.
         </p>
       </div>
     </section>
